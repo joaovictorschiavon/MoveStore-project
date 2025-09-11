@@ -83,8 +83,7 @@ export const getMockProducts = (): Product[] => [
     price: 299.99,
     category: 'Equipamentos',
     rating: 4.7,
-    image:
-      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop',
+    image: 'https://images.pexels.com/photos/669585/pexels-photo-669585.jpeg',
     stock: 5,
     popularity: 88,
   },

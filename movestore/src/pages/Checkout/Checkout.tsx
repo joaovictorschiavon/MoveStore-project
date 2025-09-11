@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
-import { LuCreditCard, LuMapPin, LuUser, LuMail } from 'react-icons/lu';
+import { LuCreditCard, LuMapPin, LuUser } from 'react-icons/lu';
 import { useAppContext } from '../../contexts/AppContext';
 import { CheckoutForm as CheckoutFormType } from '../../types';
 import { useForm } from '../../hooks/useForm';
