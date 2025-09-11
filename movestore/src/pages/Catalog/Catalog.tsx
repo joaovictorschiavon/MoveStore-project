@@ -2,21 +2,21 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { LuSearch, LuFilter, LuStar } from 'react-icons/lu';
-import { useDebounce } from '@/hooks/useDebounce';
-import { useAppContext } from '@/contexts/AppContext';
-import { Product, SortOption } from '@/types';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Select } from '@/components/ui/Select';
-import { Card } from '@/components/ui/Card';
-import { Loading } from '@/components/ui/Loading';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
-import { Badge } from '@/components/ui/Badge';
-import { getMockProducts } from '@/utils/api';
-import { filterProducts, sortProducts } from '@/utils/helpers';
-import { CATEGORIES, SORT_OPTIONS } from '@/utils/constants';
-import { formatCurrency } from '@/utils/format';
-import { gridAutoFit, mediaQueries } from '@/styles/mixins';
+import { useDebounce } from '../../hooks/useDebounce';
+import { useAppContext } from '../../contexts/AppContext';
+import { Product, SortOption } from '../../types';
+import { Button } from '../../components/ui/Button';
+import { Input } from '../../components/ui/Input';
+import { Select } from '../../components/ui/Select';
+import { Card } from '../../components/ui/Card';
+import { Loading } from '../../components/ui/Loading';
+import { ErrorMessage } from '../../components/ui/ErrorMessage';
+import { Badge } from '../../components/ui/Badge';
+import { getMockProducts } from '../../utils/api';
+import { filterProducts, sortProducts } from '../../utils/helpers';
+import { CATEGORIES, SORT_OPTIONS } from '../../utils/constants';
+import { formatCurrency } from '../../utils/format';
+import { gridAutoFit, mediaQueries } from '../../styles/mixins';
 
 const CatalogContainer = styled.div`
   display: flex;
@@ -170,11 +170,11 @@ const EmptyState = styled.div`
 export const Catalog: React.FC = () => {
   const navigate = useNavigate();
   const { addToCart, setSelectedProduct } = useAppContext();
-  
+
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
-  
+
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [category, setCategory] = useState<string>('');
   const [minPrice, setMinPrice] = useState<string>('');
@@ -183,7 +183,7 @@ export const Catalog: React.FC = () => {
 
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
-    useEffect(() => {
+  useEffect(() => {
     const loadProducts = async (): Promise<void> => {
       try {
         setLoading(true);
@@ -221,12 +221,14 @@ export const Catalog: React.FC = () => {
     addToCart(product);
   };
 
-  const handleKeyDown = (product: Product) => (event: React.KeyboardEvent): void => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      handleProductClick(product);
-    }
-  };
+  const handleKeyDown =
+    (product: Product) =>
+    (event: React.KeyboardEvent): void => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handleProductClick(product);
+      }
+    };
 
   const clearFilters = (): void => {
     setSearchTerm('');
@@ -261,7 +263,10 @@ export const Catalog: React.FC = () => {
 
         <FiltersGrid>
           <div>
-            <label htmlFor="category-select" style={{ display: 'block', marginBottom: '0.5rem' }}>
+            <label
+              htmlFor="category-select"
+              style={{ display: 'block', marginBottom: '0.5rem' }}
+            >
               Categoria
             </label>
             <Select
@@ -270,7 +275,7 @@ export const Catalog: React.FC = () => {
               onChange={(e) => setCategory(e.target.value)}
               fullWidth
             >
-              {CATEGORIES.map(cat => (
+              {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat === 'Todos' ? '' : cat}>
                   {cat}
                 </option>
@@ -304,7 +309,10 @@ export const Catalog: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="sort-select" style={{ display: 'block', marginBottom: '0.5rem' }}>
+            <label
+              htmlFor="sort-select"
+              style={{ display: 'block', marginBottom: '0.5rem' }}
+            >
               Ordenar por
             </label>
             <Select
@@ -313,7 +321,7 @@ export const Catalog: React.FC = () => {
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               fullWidth
             >
-              {SORT_OPTIONS.map(option => (
+              {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -331,13 +339,15 @@ export const Catalog: React.FC = () => {
       <div>
         <ResultsHeader>
           <ResultsCount>
-            {filteredAndSortedProducts.length} produto{filteredAndSortedProducts.length !== 1 ? 's' : ''} encontrado{filteredAndSortedProducts.length !== 1 ? 's' : ''}
+            {filteredAndSortedProducts.length} produto
+            {filteredAndSortedProducts.length !== 1 ? 's' : ''} encontrado
+            {filteredAndSortedProducts.length !== 1 ? 's' : ''}
           </ResultsCount>
         </ResultsHeader>
 
         {filteredAndSortedProducts.length > 0 ? (
           <ProductsGrid>
-            {filteredAndSortedProducts.map(product => (
+            {filteredAndSortedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 onClick={() => handleProductClick(product)}
@@ -346,19 +356,17 @@ export const Catalog: React.FC = () => {
                 role="button"
                 aria-label={`Ver detalhes do produto ${product.name}`}
               >
-                <ProductImage 
-                  src={product.image} 
+                <ProductImage
+                  src={product.image}
                   alt={product.name}
                   loading="lazy"
                 />
-                
+
                 <ProductInfo>
                   <ProductName>{product.name}</ProductName>
-                  
-                  <ProductPrice>
-                    {formatCurrency(product.price)}
-                  </ProductPrice>
-                  
+
+                  <ProductPrice>{formatCurrency(product.price)}</ProductPrice>
+
                   <ProductMeta>
                     <Badge variant="secondary" size="sm">
                       {product.category}
@@ -368,7 +376,7 @@ export const Catalog: React.FC = () => {
                       {product.rating}
                     </Rating>
                   </ProductMeta>
-                  
+
                   <ProductActions>
                     <Button
                       variant="primary"
@@ -376,7 +384,9 @@ export const Catalog: React.FC = () => {
                       onClick={(e) => handleAddToCart(product, e)}
                       disabled={product.stock === 0}
                     >
-                      {product.stock === 0 ? 'Esgotado' : 'Adicionar ao Carrinho'}
+                      {product.stock === 0
+                        ? 'Esgotado'
+                        : 'Adicionar ao Carrinho'}
                     </Button>
                   </ProductActions>
                 </ProductInfo>

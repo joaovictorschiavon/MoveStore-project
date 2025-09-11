@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { focusVisible } from '@/styles/mixins';
+import { focusVisible } from '../../styles/mixins';
 
 interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
@@ -46,7 +46,7 @@ const ButtonStyled = styled.button<ButtonProps>`
         return css`
           background-color: ${theme.colors.secondary};
           color: white;
-          
+
           &:hover:not(:disabled) {
             background-color: ${theme.colors.textSecondary};
           }
@@ -56,7 +56,7 @@ const ButtonStyled = styled.button<ButtonProps>`
           background-color: transparent;
           color: ${theme.colors.primary};
           border-color: ${theme.colors.primary};
-          
+
           &:hover:not(:disabled) {
             background-color: ${theme.colors.primary};
             color: white;
@@ -66,7 +66,7 @@ const ButtonStyled = styled.button<ButtonProps>`
         return css`
           background-color: transparent;
           color: ${theme.colors.text};
-          
+
           &:hover:not(:disabled) {
             background-color: ${theme.colors.surface};
           }
@@ -75,7 +75,7 @@ const ButtonStyled = styled.button<ButtonProps>`
         return css`
           background-color: ${theme.colors.primary};
           color: white;
-          
+
           &:hover:not(:disabled) {
             background-color: ${theme.colors.primary}dd;
           }

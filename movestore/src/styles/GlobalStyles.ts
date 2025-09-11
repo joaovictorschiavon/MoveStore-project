@@ -1,8 +1,7 @@
-// src/styles/GlobalStyles.ts
 import styled, { createGlobalStyle } from 'styled-components';
-import { AppTheme } from '@/types';
+import { AppTheme } from '../types';
 
-export const GlobalStyles = createGlobalStyle<{ theme: AppTheme }>`
+export const GlobalStyles = createGlobalStyle`
   * {
     margin: 0;
     padding: 0;
@@ -21,6 +20,10 @@ export const GlobalStyles = createGlobalStyle<{ theme: AppTheme }>`
     color: ${({ theme }) => theme.colors.text};
     background-color: ${({ theme }) => theme.colors.background};
     transition: ${({ theme }) => theme.transitions.default};
+    ${({ theme }) => {
+      console.log('Theme object:', theme);
+      return '';
+    }}
   }
 
   a {
@@ -54,13 +57,11 @@ export const GlobalStyles = createGlobalStyle<{ theme: AppTheme }>`
     height: auto;
   }
 
-  /* Focus styles for accessibility */
   :focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.primary};
     outline-offset: 2px;
   }
 
-  /* Skip link for screen readers */
   .skip-link {
     position: absolute;
     top: -40px;
@@ -76,7 +77,6 @@ export const GlobalStyles = createGlobalStyle<{ theme: AppTheme }>`
     }
   }
 
-  /* Loading animations */
   @keyframes spin {
     from {
       transform: rotate(0deg);

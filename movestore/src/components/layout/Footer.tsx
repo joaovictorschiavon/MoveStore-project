@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { flexCenter, mediaQueries } from '@/styles/mixins';
+import { flexCenter, mediaQueries } from '../../styles/mixins';
 
 const FooterContainer = styled.footer`
   background-color: ${({ theme }) => theme.colors.surface};
@@ -16,7 +16,8 @@ const FooterContent = styled.div`
   text-align: center;
 
   ${mediaQueries.tablet} {
-    padding: ${({ theme }) => theme.spacing.lg} ${({ theme }) => theme.spacing.md};
+    padding: ${({ theme }) => theme.spacing.lg}
+      ${({ theme }) => theme.spacing.md};
   }
 `;
 
@@ -38,4 +39,3 @@ export const Footer: React.FC = () => {
     </FooterContainer>
   );
 };
-

@@ -1,4 +1,4 @@
-import { AppTheme, ThemeColors } from '@/types';
+import { AppTheme, ThemeColors } from '../types';
 
 const lightColors: ThemeColors = {
   primary: '#007bff',
@@ -12,10 +12,10 @@ const lightColors: ThemeColors = {
   warning: '#ffc107',
   error: '#dc3545',
   shadow: 'rgba(0, 0, 0, 0.1)',
-  danger: "",
-  info: "",
-  light: "",
-  dark: "",
+  danger: '',
+  info: '',
+  light: '',
+  dark: '',
 };
 
 const darkColors: ThemeColors = {
@@ -30,10 +30,10 @@ const darkColors: ThemeColors = {
   warning: '#ffc107',
   error: '#dc3545',
   shadow: 'rgba(0, 0, 0, 0.3)',
-  danger: "",
-  info: "",
-  light: "",
-  dark: "",
+  danger: '',
+  info: '',
+  light: '',
+  dark: '',
 };
 
 const baseTheme = {

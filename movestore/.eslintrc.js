@@ -15,7 +15,6 @@ module.exports = {
   extends: [
     'react-app',
     'react-app/jest',
-    '@typescript-eslint/recommended',
     'prettier',
   ],
   plugins: ['@typescript-eslint', 'prettier'],

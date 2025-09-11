@@ -2,10 +2,10 @@ import React from 'react';
 import { useLocation, useNavigate, Navigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { LuCircleCheck, LuPackage, LuHouse } from 'react-icons/lu';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
-import { formatCurrency } from '@/utils/format';
-import { flexCenter, mediaQueries } from '@/styles/mixins';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { formatCurrency } from '../../utils/format';
+import { flexCenter, mediaQueries } from '../../styles/mixins';
 
 const ConfirmationContainer = styled.div`
   max-width: 600px;
@@ -87,7 +87,6 @@ export const OrderConfirmation: React.FC = () => {
   const navigate = useNavigate();
   const state = location.state as LocationState;
 
-  // Redirect if no order data
   if (!state?.orderId) {
     return <Navigate to="/" replace />;
   }
@@ -130,21 +129,21 @@ export const OrderConfirmation: React.FC = () => {
         </OrderDetails>
 
         <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
-          Um e-mail de confirmação foi enviado para {orderData.email} com os detalhes do seu pedido.
+          Um e-mail de confirmação foi enviado para {orderData.email} com os
+          detalhes do seu pedido.
         </p>
 
         <ActionButtons>
-          <Button
-            variant="primary"
-            onClick={() => navigate('/')}
-          >
+          <Button variant="primary" onClick={() => navigate('/')}>
             <LuHouse size={20} />
             Continuar Comprando
           </Button>
-          
+
           <Button
             variant="outline"
-            onClick={() => alert('Funcionalidade de rastreamento em desenvolvimento')}
+            onClick={() =>
+              alert('Funcionalidade de rastreamento em desenvolvimento')
+            }
           >
             <LuPackage size={20} />
             Rastrear Pedido

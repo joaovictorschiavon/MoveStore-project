@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import { focusVisible } from '@/styles/mixins';
-import { LuChevronDown } from "react-icons/lu";
+import { focusVisible } from '../../styles/mixins';
+import { LuChevronDown } from 'react-icons/lu';
 
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   error?: boolean;
@@ -15,13 +15,14 @@ interface SelectContainerProps {
 const SelectContainer = styled.div<SelectContainerProps>`
   position: relative;
   display: inline-block;
-  width:${({ fullWidth }) => (fullWidth ? '100%' : 'auto')};
+  width: ${({ fullWidth }) => (fullWidth ? '100%' : 'auto')};
 `;
 
 const SelectStyled = styled.select<SelectProps>`
   padding: ${({ theme }) => theme.spacing.md};
   padding-right: ${({ theme }) => theme.spacing.xl};
-  border: 1px solid ${({ theme, error }) => error ? theme.colors.error : theme.colors.border};
+  border: 1px solid
+    ${({ theme, error }) => (error ? theme.colors.error : theme.colors.border)};
   border-radius: ${({ theme }) => theme.borderRadius.sm};
   font-size: 1rem;
   background-color: ${({ theme }) => theme.colors.background};
@@ -56,16 +57,14 @@ const SelectIcon = styled(LuChevronDown)`
   size: 16;
 `;
 
-export const Select: React.FC<SelectProps & { children: React.ReactNode }> = ({ 
-  children, 
+export const Select: React.FC<SelectProps & { children: React.ReactNode }> = ({
+  children,
   fullWidth,
-  ...props 
+  ...props
 }) => {
   return (
     <SelectContainer fullWidth={fullWidth}>
-      <SelectStyled {...props}>
-        {children}
-      </SelectStyled>
+      <SelectStyled {...props}>{children}</SelectStyled>
       <SelectIcon />
     </SelectContainer>
   );

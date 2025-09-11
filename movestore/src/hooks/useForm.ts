@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { FormErrors } from '@/types';
+import { FormErrors } from '../types';
 
 interface UseFormOptions<T> {
   initialValues: T;
@@ -27,22 +27,25 @@ export const useForm = <T extends Record<string, any>>({
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  const handleChange = useCallback((field: keyof T, value: any): void => {
-    setValues(prev => ({
-      ...prev,
-      [field]: value,
-    }));
-    
-    if (errors[field as string]) {
-      setErrors(prev => ({
+  const handleChange = useCallback(
+    (field: keyof T, value: any): void => {
+      setValues((prev) => ({
         ...prev,
-        [field as string]: undefined,
+        [field]: value,
       }));
-    }
-  }, [errors]);
+
+      if (errors[field as string]) {
+        setErrors((prev) => ({
+          ...prev,
+          [field as string]: undefined,
+        }));
+      }
+    },
+    [errors]
+  );
 
   const setFieldError = useCallback((field: keyof T, error: string): void => {
-    setErrors(prev => ({
+    setErrors((prev) => ({
       ...prev,
       [field as string]: error,
     }));
@@ -58,31 +61,34 @@ export const useForm = <T extends Record<string, any>>({
     setIsSubmitting(false);
   }, [initialValues]);
 
-  const handleSubmit = useCallback(async (e?: React.FormEvent): Promise<void> => {
-    if (e) {
-      e.preventDefault();
-    }
-
-    setIsSubmitting(true);
-
-    if (validate) {
-      const validationErrors = validate(values);
-      setErrors(validationErrors);
-      
-      if (Object.keys(validationErrors).length > 0) {
-        setIsSubmitting(false);
-        return;
+  const handleSubmit = useCallback(
+    async (e?: React.FormEvent): Promise<void> => {
+      if (e) {
+        e.preventDefault();
       }
-    }
 
-    try {
-      await onSubmit(values);
-    } catch (error) {
-      console.error('Form submission error:', error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  }, [values, validate, onSubmit]);
+      setIsSubmitting(true);
+
+      if (validate) {
+        const validationErrors = validate(values);
+        setErrors(validationErrors);
+
+        if (Object.keys(validationErrors).length > 0) {
+          setIsSubmitting(false);
+          return;
+        }
+      }
+
+      try {
+        await onSubmit(values);
+      } catch (error) {
+        console.error('Form submission error:', error);
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [values, validate, onSubmit]
+  );
 
   return {
     values,

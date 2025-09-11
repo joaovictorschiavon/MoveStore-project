@@ -1,6 +1,6 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
-import { focusVisible } from '@/styles/mixins';
+import { focusVisible } from '../../styles/mixins';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: boolean;
@@ -9,7 +9,8 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 
 const InputStyled = styled.input<InputProps>`
   padding: ${({ theme }) => theme.spacing.md};
-  border: 1px solid ${({ theme, error }) => error ? theme.colors.error : theme.colors.border};
+  border: 1px solid
+    ${({ theme, error }) => (error ? theme.colors.error : theme.colors.border)};
   border-radius: ${({ theme }) => theme.borderRadius.sm};
   font-size: 1rem;
   background-color: ${({ theme }) => theme.colors.background};

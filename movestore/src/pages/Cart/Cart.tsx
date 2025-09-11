@@ -1,12 +1,18 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
-import { LuMinus, LuPlus, LuTrash2, LuShoppingBag, LuArrowRight } from 'react-icons/lu';
-import { useAppContext } from '@/contexts/AppContext';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
-import { formatCurrency } from '@/utils/format';
-import { flexBetween, mediaQueries } from '@/styles/mixins';
+import {
+  LuMinus,
+  LuPlus,
+  LuTrash2,
+  LuShoppingBag,
+  LuArrowRight,
+} from 'react-icons/lu';
+import { useAppContext } from '../../contexts/AppContext';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { formatCurrency } from '../../utils/format';
+import { flexBetween, mediaQueries } from '../../styles/mixins';
 
 const CartContainer = styled.div`
   display: flex;
@@ -110,7 +116,7 @@ const QuantityButton = styled(Button)`
   border-radius: 0;
   padding: ${({ theme }) => theme.spacing.sm};
   min-width: 40px;
-  
+
   &:disabled {
     opacity: 0.5;
   }
@@ -138,7 +144,7 @@ const ItemPrice = styled.div`
 
 const RemoveButton = styled(Button)`
   color: ${({ theme }) => theme.colors.error};
-  
+
   &:hover {
     background-color: ${({ theme }) => theme.colors.error}20;
   }
@@ -190,12 +196,12 @@ const CheckoutButton = styled(Button)`
 const EmptyCart = styled.div`
   text-align: center;
   padding: ${({ theme }) => theme.spacing.xl};
-  
+
   h2 {
     color: ${({ theme }) => theme.colors.text};
     margin-bottom: ${({ theme }) => theme.spacing.lg};
   }
-  
+
   p {
     color: ${({ theme }) => theme.colors.textSecondary};
     margin-bottom: ${({ theme }) => theme.spacing.xl};
@@ -236,12 +242,14 @@ export const Cart: React.FC = () => {
     navigate('/checkout');
   };
 
-  const handleKeyDown = (action: () => void) => (event: React.KeyboardEvent): void => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      action();
-    }
-  };
+  const handleKeyDown =
+    (action: () => void) =>
+    (event: React.KeyboardEvent): void => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        action();
+      }
+    };
 
   if (cart.items.length === 0) {
     return (
@@ -249,13 +257,10 @@ export const Cart: React.FC = () => {
         <EmptyCart>
           <EmptyCartIcon />
           <h2>Seu carrinho está vazio</h2>
-          <p>Adicione alguns produtos incríveis ao seu carrinho para continuar.</p>
-          <ContinueShoppingButton 
-            as={Link} 
-            to="/" 
-            variant="primary"
-            size="lg"
-          >
+          <p>
+            Adicione alguns produtos incríveis ao seu carrinho para continuar.
+          </p>
+          <ContinueShoppingButton as={Link} to="/" variant="primary" size="lg">
             Continuar Comprando
           </ContinueShoppingButton>
         </EmptyCart>
@@ -267,19 +272,18 @@ export const Cart: React.FC = () => {
     <CartContainer>
       <CartHeader>
         <h1>Carrinho de Compras</h1>
-        <p>{cart.totalItems} {cart.totalItems === 1 ? 'item' : 'itens'} no seu carrinho</p>
+        <p>
+          {cart.totalItems} {cart.totalItems === 1 ? 'item' : 'itens'} no seu
+          carrinho
+        </p>
       </CartHeader>
 
       <CartContent>
         <CartItems>
-          {cart.items.map(item => (
+          {cart.items.map((item) => (
             <CartItem key={item.id}>
-              <ItemImage 
-                src={item.image} 
-                alt={item.name}
-                loading="lazy"
-              />
-              
+              <ItemImage src={item.image} alt={item.name} loading="lazy" />
+
               <ItemInfo>
                 <h4>{item.name}</h4>
                 <p>Preço unitário: {formatCurrency(item.price)}</p>
@@ -288,22 +292,28 @@ export const Cart: React.FC = () => {
               <QuantityControls>
                 <QuantityButton
                   variant="ghost"
-                  onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
-                  onKeyDown={handleKeyDown(() => handleQuantityChange(item.id, item.quantity - 1))}
+                  onClick={() =>
+                    handleQuantityChange(item.id, item.quantity - 1)
+                  }
+                  onKeyDown={handleKeyDown(() =>
+                    handleQuantityChange(item.id, item.quantity - 1)
+                  )}
                   disabled={item.quantity <= 1}
                   aria-label={`Diminuir quantidade de ${item.name}`}
                 >
                   <LuMinus size={16} />
                 </QuantityButton>
-                
-                <QuantityDisplay>
-                  {item.quantity}
-                </QuantityDisplay>
-                
+
+                <QuantityDisplay>{item.quantity}</QuantityDisplay>
+
                 <QuantityButton
                   variant="ghost"
-                  onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
-                  onKeyDown={handleKeyDown(() => handleQuantityChange(item.id, item.quantity + 1))}
+                  onClick={() =>
+                    handleQuantityChange(item.id, item.quantity + 1)
+                  }
+                  onKeyDown={handleKeyDown(() =>
+                    handleQuantityChange(item.id, item.quantity + 1)
+                  )}
                   disabled={item.quantity >= item.stock}
                   aria-label={`Aumentar quantidade de ${item.name}`}
                 >
@@ -329,9 +339,12 @@ export const Cart: React.FC = () => {
 
         <CartSummary>
           <SummaryTitle>Resumo do Pedido</SummaryTitle>
-          
+
           <SummaryRow>
-            <SummaryLabel>Subtotal ({cart.totalItems} {cart.totalItems === 1 ? 'item' : 'itens'}):</SummaryLabel>
+            <SummaryLabel>
+              Subtotal ({cart.totalItems}{' '}
+              {cart.totalItems === 1 ? 'item' : 'itens'}):
+            </SummaryLabel>
             <SummaryValue>{formatCurrency(cart.totalPrice)}</SummaryValue>
           </SummaryRow>
 
@@ -355,9 +368,9 @@ export const Cart: React.FC = () => {
             <LuArrowRight size={20} />
           </CheckoutButton>
 
-          <ContinueShoppingButton 
-            as={Link} 
-            to="/" 
+          <ContinueShoppingButton
+            as={Link}
+            to="/"
             variant="outline"
             size="md"
             fullWidth

@@ -1,18 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
-import { LuArrowLeft, LuStar, LuMinus, LuPlus, LuShoppingCart } from 'react-icons/lu';
-import { useAppContext } from '@/contexts/AppContext';
-import { Product } from '@/types';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Loading } from '@/components/ui/Loading';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
-import { getMockProducts } from '@/utils/api';
-import { formatCurrency } from '@/utils/format';
-import { getStockStatus, getStockMessage } from '@/utils/helpers';
-import { flexBetween, mediaQueries } from '@/styles/mixins';
+import {
+  LuArrowLeft,
+  LuStar,
+  LuMinus,
+  LuPlus,
+  LuShoppingCart,
+} from 'react-icons/lu';
+import { useAppContext } from '../../contexts/AppContext';
+import { Product } from '../../types';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { Badge } from '../../components/ui/Badge';
+import { Loading } from '../../components/ui/Loading';
+import { ErrorMessage } from '../../components/ui/ErrorMessage';
+import { getMockProducts } from '../../utils/api';
+import { formatCurrency } from '../../utils/format';
+import { getStockStatus, getStockMessage } from '../../utils/helpers';
+import { flexBetween, mediaQueries } from '../../styles/mixins';
 
 const ProductDetailContainer = styled.div`
   display: flex;
@@ -118,7 +124,9 @@ const Description = styled.div`
   }
 `;
 
-const StockInfo = styled.div<{ status: 'in-stock' | 'low-stock' | 'out-of-stock' }>`
+const StockInfo = styled.div<{
+  status: 'in-stock' | 'low-stock' | 'out-of-stock';
+}>`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};
@@ -172,7 +180,7 @@ const QuantityControls = styled.div`
 const QuantityButton = styled(Button)`
   border-radius: 0;
   padding: ${({ theme }) => theme.spacing.md};
-  
+
   &:disabled {
     opacity: 0.5;
   }
@@ -209,7 +217,7 @@ const SpecList = styled.dl`
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
-  
+
   ${mediaQueries.mobile} {
     grid-template-columns: 1fr;
     gap: ${({ theme }) => theme.spacing.xs};
@@ -247,8 +255,8 @@ export const ProductDetail: React.FC = () => {
       try {
         setLoading(true);
         const products = getMockProducts();
-        const foundProduct = products.find(p => p.id === parseInt(id));
-        
+        const foundProduct = products.find((p) => p.id === parseInt(id));
+
         if (!foundProduct) {
           setError('Produto não encontrado');
         } else {
@@ -271,11 +279,11 @@ export const ProductDetail: React.FC = () => {
 
   const handleQuantityChange = (newQuantity: number): void => {
     if (!product) return;
-    
-    const cartItem = state.cart.items.find(item => item.id === product.id);
+
+    const cartItem = state.cart.items.find((item) => item.id === product.id);
     const currentCartQuantity = cartItem?.quantity || 0;
     const maxQuantity = product.stock - currentCartQuantity;
-    
+
     setQuantity(Math.min(Math.max(1, newQuantity), maxQuantity));
   };
 
@@ -291,7 +299,7 @@ export const ProductDetail: React.FC = () => {
 
   const getAvailableStock = (): number => {
     if (!product) return 0;
-    const cartItem = state.cart.items.find(item => item.id === product.id);
+    const cartItem = state.cart.items.find((item) => item.id === product.id);
     return product.stock - (cartItem?.quantity || 0);
   };
 
@@ -317,8 +325,8 @@ export const ProductDetail: React.FC = () => {
 
   return (
     <ProductDetailContainer>
-      <BackButton 
-        variant="ghost" 
+      <BackButton
+        variant="ghost"
         onClick={handleBackClick}
         aria-label="Voltar à página anterior"
       >
@@ -329,17 +337,13 @@ export const ProductDetail: React.FC = () => {
       <ProductContent>
         <ProductGrid>
           <ImageSection>
-            <MainImage 
-              src={product.image} 
-              alt={product.name}
-              loading="eager"
-            />
+            <MainImage src={product.image} alt={product.name} loading="eager" />
           </ImageSection>
 
           <ProductInfo>
             <ProductHeader>
               <ProductName>{product.name}</ProductName>
-              
+
               <ProductMeta>
                 <Badge variant="secondary">{product.category}</Badge>
                 <Rating>
@@ -347,7 +351,7 @@ export const ProductDetail: React.FC = () => {
                   <span>{product.rating} / 5.0</span>
                 </Rating>
               </ProductMeta>
-              
+
               <Price>{formatCurrency(product.price)}</Price>
             </ProductHeader>
 
@@ -356,9 +360,7 @@ export const ProductDetail: React.FC = () => {
               <p>{product.description}</p>
             </Description>
 
-            <StockInfo status={stockStatus}>
-              {stockMessage}
-            </StockInfo>
+            <StockInfo status={stockStatus}>{stockMessage}</StockInfo>
 
             <ActionsSection>
               {availableStock > 0 && (
@@ -373,11 +375,9 @@ export const ProductDetail: React.FC = () => {
                     >
                       <LuMinus size={16} />
                     </QuantityButton>
-                    
-                    <QuantityDisplay>
-                      {quantity}
-                    </QuantityDisplay>
-                    
+
+                    <QuantityDisplay>{quantity}</QuantityDisplay>
+
                     <QuantityButton
                       variant="ghost"
                       onClick={() => handleQuantityChange(quantity + 1)}
@@ -398,19 +398,20 @@ export const ProductDetail: React.FC = () => {
                 disabled={availableStock === 0}
               >
                 <LuShoppingCart size={20} />
-                {availableStock === 0 
-                  ? 'Produto Esgotado' 
-                  : `Adicionar ao Carrinho${quantity > 1 ? ` (${quantity})` : ''}`
-                }
+                {availableStock === 0
+                  ? 'Produto Esgotado'
+                  : `Adicionar ao Carrinho${quantity > 1 ? ` (${quantity})` : ''}`}
               </AddToCartButton>
 
               {quantity > 1 && (
-                <p style={{ 
-                  textAlign: 'center', 
-                  color: 'var(--text-secondary)',
-                  margin: 0,
-                  fontSize: '0.875rem'
-                }}>
+                <p
+                  style={{
+                    textAlign: 'center',
+                    color: 'var(--text-secondary)',
+                    margin: 0,
+                    fontSize: '0.875rem',
+                  }}
+                >
                   Total: {formatCurrency(product.price * quantity)}
                 </p>
               )}
@@ -423,13 +424,13 @@ export const ProductDetail: React.FC = () => {
           <SpecList>
             <dt>Categoria:</dt>
             <dd>{product.category}</dd>
-            
+
             <dt>Avaliação:</dt>
             <dd>{product.rating} / 5.0</dd>
-            
+
             <dt>Popularidade:</dt>
             <dd>{product.popularity}%</dd>
-            
+
             <dt>Estoque Total:</dt>
             <dd>{product.stock} unidades</dd>
           </SpecList>

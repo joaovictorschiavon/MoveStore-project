@@ -1,12 +1,12 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
-import { Product, CartItem, CartState } from '@/types';
+import { Product, CartItem, CartState } from '../types';
 
 interface AppState {
   cart: CartState;
   selectedProduct: Product | null;
 }
 
-type AppAction = 
+type AppAction =
   | { type: 'ADD_TO_CART'; payload: Product }
   | { type: 'UPDATE_QUANTITY'; payload: { id: number; quantity: number } }
   | { type: 'REMOVE_FROM_CART'; payload: number }
@@ -33,20 +33,27 @@ export const useAppContext = (): AppContextType => {
   return context;
 };
 
-const calculateCartTotals = (items: CartItem[]): { totalItems: number; totalPrice: number } => {
+const calculateCartTotals = (
+  items: CartItem[]
+): { totalItems: number; totalPrice: number } => {
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const totalPrice = items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
   return { totalItems, totalPrice };
 };
 
 const appReducer = (state: AppState, action: AppAction): AppState => {
   switch (action.type) {
     case 'ADD_TO_CART': {
-      const existingItem = state.cart.items.find(item => item.id === action.payload.id);
-      
+      const existingItem = state.cart.items.find(
+        (item) => item.id === action.payload.id
+      );
+
       let newItems: CartItem[];
       if (existingItem) {
-        newItems = state.cart.items.map(item =>
+        newItems = state.cart.items.map((item) =>
           item.id === action.payload.id
             ? { ...item, quantity: Math.min(item.quantity + 1, item.stock) }
             : item
@@ -69,12 +76,18 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
 
     case 'UPDATE_QUANTITY': {
       const newItems = state.cart.items
-        .map(item =>
+        .map((item) =>
           item.id === action.payload.id
-            ? { ...item, quantity: Math.max(0, Math.min(action.payload.quantity, item.stock)) }
+            ? {
+                ...item,
+                quantity: Math.max(
+                  0,
+                  Math.min(action.payload.quantity, item.stock)
+                ),
+              }
             : item
         )
-        .filter(item => item.quantity > 0);
+        .filter((item) => item.quantity > 0);
 
       const { totalItems, totalPrice } = calculateCartTotals(newItems);
 
@@ -89,7 +102,9 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
     }
 
     case 'REMOVE_FROM_CART': {
-      const newItems = state.cart.items.filter(item => item.id !== action.payload);
+      const newItems = state.cart.items.filter(
+        (item) => item.id !== action.payload
+      );
       const { totalItems, totalPrice } = calculateCartTotals(newItems);
 
       return {
@@ -170,8 +185,6 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   };
 
   return (
-    <AppContext.Provider value={contextValue}>
-      {children}
-    </AppContext.Provider>
+    <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>
   );
 };

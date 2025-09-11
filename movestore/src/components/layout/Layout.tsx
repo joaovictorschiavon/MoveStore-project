@@ -17,7 +17,8 @@ const Main = styled.main`
   padding: ${({ theme }) => theme.spacing.xl} ${({ theme }) => theme.spacing.lg};
 
   ${({ theme }) => theme.breakpoints.tablet} {
-    padding: ${({ theme }) => theme.spacing.lg} ${({ theme }) => theme.spacing.md};
+    padding: ${({ theme }) => theme.spacing.lg}
+      ${({ theme }) => theme.spacing.md};
   }
 `;
 
@@ -31,7 +32,7 @@ const SkipLink = styled.a`
   text-decoration: none;
   z-index: 1000;
   border-radius: ${({ theme }) => theme.borderRadius.sm};
-  
+
   &:focus {
     top: 6px;
   }
@@ -44,9 +45,7 @@ interface LayoutProps {
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <LayoutContainer>
-      <SkipLink href="#main-content">
-        Pular para o conteúdo principal
-      </SkipLink>
+      <SkipLink href="#main-content">Pular para o conteúdo principal</SkipLink>
       <Header />
       <Main id="main-content" role="main">
         {children}

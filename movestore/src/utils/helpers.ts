@@ -1,4 +1,4 @@
-import { Product, CartItem, SortOption } from '@/types';
+import { Product, CartItem, SortOption } from '../types';
 
 export const filterProducts = (
   products: Product[],
@@ -7,21 +7,27 @@ export const filterProducts = (
   minPrice: string,
   maxPrice: string
 ): Product[] => {
-  return products.filter(product => {
-    const matchesSearch = 
+  return products.filter((product) => {
+    const matchesSearch =
       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       product.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesCategory = !category || category === 'Todos' || product.category === category;
+    const matchesCategory =
+      !category || category === 'Todos' || product.category === category;
 
     const matchesMinPrice = !minPrice || product.price >= parseFloat(minPrice);
     const matchesMaxPrice = !maxPrice || product.price <= parseFloat(maxPrice);
 
-    return matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice;
+    return (
+      matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice
+    );
   });
 };
 
-export const sortProducts = (products: Product[], sortBy: SortOption): Product[] => {
+export const sortProducts = (
+  products: Product[],
+  sortBy: SortOption
+): Product[] => {
   const sortedProducts = [...products];
 
   switch (sortBy) {
@@ -43,14 +49,16 @@ export const sortProducts = (products: Product[], sortBy: SortOption): Product[]
 };
 
 export const calculateCartTotal = (items: CartItem[]): number => {
-  return items.reduce((total, item) => total + (item.price * item.quantity), 0);
+  return items.reduce((total, item) => total + item.price * item.quantity, 0);
 };
 
 export const calculateCartItemCount = (items: CartItem[]): number => {
   return items.reduce((total, item) => total + item.quantity, 0);
 };
 
-export const getStockStatus = (stock: number): 'in-stock' | 'low-stock' | 'out-of-stock' => {
+export const getStockStatus = (
+  stock: number
+): 'in-stock' | 'low-stock' | 'out-of-stock' => {
   if (stock === 0) return 'out-of-stock';
   if (stock <= 5) return 'low-stock';
   return 'in-stock';
@@ -58,7 +66,7 @@ export const getStockStatus = (stock: number): 'in-stock' | 'low-stock' | 'out-o
 
 export const getStockMessage = (stock: number): string => {
   const status = getStockStatus(stock);
-  
+
   switch (status) {
     case 'out-of-stock':
       return 'Fora de estoque';
@@ -82,7 +90,7 @@ export const debounce = <T extends (...args: any[]) => any>(
   delay: number
 ): ((...args: Parameters<T>) => void) => {
   let timeoutId: NodeJS.Timeout;
-  
+
   return (...args: Parameters<T>): void => {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => func(...args), delay);
@@ -94,12 +102,12 @@ export const throttle = <T extends (...args: any[]) => any>(
   limit: number
 ): ((...args: Parameters<T>) => void) => {
   let inThrottle: boolean;
-  
+
   return (...args: Parameters<T>): void => {
     if (!inThrottle) {
       func(...args);
       inThrottle = true;
-      setTimeout(() => inThrottle = false, limit);
+      setTimeout(() => (inThrottle = false), limit);
     }
   };
 };

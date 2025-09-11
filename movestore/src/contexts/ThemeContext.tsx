@@ -1,7 +1,13 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from 'react';
 import { ThemeProvider as StyledThemeProvider } from 'styled-components';
-import { Theme, AppTheme } from '@/types';
-import { lightTheme, darkTheme } from '@/styles/theme';
+import { Theme, AppTheme } from '../types';
+import { lightTheme, darkTheme } from '../styles/theme';
 
 interface ThemeContextType {
   theme: Theme;
@@ -30,7 +36,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   });
 
   const toggleTheme = (): void => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   useEffect(() => {
@@ -42,9 +48,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, isDark }}>
-      <StyledThemeProvider theme={themeObject}>
-        {children}
-      </StyledThemeProvider>
+      <StyledThemeProvider theme={themeObject}>{children}</StyledThemeProvider>
     </ThemeContext.Provider>
   );
 };

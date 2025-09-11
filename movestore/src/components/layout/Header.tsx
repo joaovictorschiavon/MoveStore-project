@@ -2,11 +2,11 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 import { LuShoppingCart, LuSun, LuMoon, LuMenu } from 'react-icons/lu';
-import { useAppContext } from '@/contexts/AppContext';
-import { useTheme } from '@/contexts/ThemeContext';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import { flexBetween, mediaQueries } from '@/styles/mixins';
+import { useAppContext } from '../../contexts/AppContext';
+import { useTheme } from '../../contexts/ThemeContext';
+import { Button } from '../../components/ui/Button';
+import { Badge } from '../../components/ui/Badge';
+import { flexBetween, mediaQueries } from '../../styles/mixins';
 
 const HeaderContainer = styled.header`
   background-color: ${({ theme }) => theme.colors.surface};
@@ -33,7 +33,7 @@ const Logo = styled(Link)`
   font-weight: bold;
   color: ${({ theme }) => theme.colors.primary};
   text-decoration: none;
-  
+
   &:hover {
     text-decoration: none;
   }
@@ -53,21 +53,22 @@ const Navigation = styled.nav<{ isOpen: boolean }>`
     border-bottom: 1px solid ${({ theme }) => theme.colors.border};
     flex-direction: column;
     padding: ${({ theme }) => theme.spacing.lg};
-    transform: translateY(${({ isOpen }) => isOpen ? '0' : '-100%'});
-    opacity: ${({ isOpen }) => isOpen ? '1' : '0'};
-    visibility: ${({ isOpen }) => isOpen ? 'visible' : 'hidden'};
+    transform: translateY(${({ isOpen }) => (isOpen ? '0' : '-100%')});
+    opacity: ${({ isOpen }) => (isOpen ? '1' : '0')};
+    visibility: ${({ isOpen }) => (isOpen ? 'visible' : 'hidden')};
     transition: all 0.3s ease-in-out;
   }
 `;
 
 const NavLink = styled(Link)<{ $isActive: boolean }>`
-  color: ${({ theme, $isActive }) => 
+  color: ${({ theme, $isActive }) =>
     $isActive ? theme.colors.primary : theme.colors.text};
   text-decoration: none;
-  font-weight: ${({ $isActive }) => $isActive ? '600' : '400'};
+  font-weight: ${({ $isActive }) => ($isActive ? '600' : '400')};
   padding: ${({ theme }) => theme.spacing.sm} 0;
-  border-bottom: 2px solid ${({ theme, $isActive }) => 
-    $isActive ? theme.colors.primary : 'transparent'};
+  border-bottom: 2px solid
+    ${({ theme, $isActive }) =>
+      $isActive ? theme.colors.primary : 'transparent'};
   transition: ${({ theme }) => theme.transitions.default};
 
   &:hover {
@@ -119,7 +120,7 @@ export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
   const toggleMobileMenu = (): void => {
-    setIsMobileMenuOpen(prev => !prev);
+    setIsMobileMenuOpen((prev) => !prev);
   };
 
   return (
@@ -130,15 +131,15 @@ export const Header: React.FC = () => {
         </Logo>
 
         <Navigation isOpen={isMobileMenuOpen}>
-          <NavLink 
-            to="/" 
+          <NavLink
+            to="/"
             $isActive={location.pathname === '/'}
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Catálogo
           </NavLink>
-          <NavLink 
-            to="/cart" 
+          <NavLink
+            to="/cart"
             $isActive={location.pathname === '/cart'}
             onClick={() => setIsMobileMenuOpen(false)}
           >

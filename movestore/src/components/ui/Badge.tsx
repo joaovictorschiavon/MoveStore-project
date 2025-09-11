@@ -11,12 +11,11 @@ export const Badge = styled.span<BadgeProps>`
   justify-content: center;
   border-radius: ${({ theme }) => theme.borderRadius.lg};
   font-weight: 500;
-  font-size: ${({ size }) => size === 'sm' ? '0.75rem' : '0.875rem'};
-  padding: ${({ size, theme }) => 
-    size === 'sm' 
-      ? `${theme.spacing.xs} ${theme.spacing.sm}` 
-      : `${theme.spacing.sm} ${theme.spacing.md}`
-  };
+  font-size: ${({ size }) => (size === 'sm' ? '0.75rem' : '0.875rem')};
+  padding: ${({ size, theme }) =>
+    size === 'sm'
+      ? `${theme.spacing.xs} ${theme.spacing.sm}`
+      : `${theme.spacing.sm} ${theme.spacing.md}`};
 
   ${({ variant, theme }) => {
     switch (variant) {

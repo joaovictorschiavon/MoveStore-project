@@ -1,4 +1,4 @@
-import { CheckoutForm, FormErrors } from '@/types';
+import { CheckoutForm, FormErrors } from '../types';
 
 export const validateEmail = (email: string): boolean => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

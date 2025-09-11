@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { LuCircleAlert } from "react-icons/lu";
+import { LuCircleAlert } from 'react-icons/lu';
 
 const ErrorContainer = styled.div`
   display: flex;

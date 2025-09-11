@@ -2,7 +2,7 @@ import { useRef, useEffect } from 'react';
 
 export const useFocus = <T extends HTMLElement>(): [
   React.RefObject<T | null>,
-  () => void
+  () => void,
 ] => {
   const htmlElRef = useRef<T>(null);
 

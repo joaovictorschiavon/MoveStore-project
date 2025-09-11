@@ -45,12 +45,12 @@ export interface FilterState {
   sortBy: SortOption;
 }
 
-export type SortOption = 
-  | 'name-asc' 
-  | 'name-desc' 
-  | 'price-asc' 
-  | 'price-desc' 
-  | 'popularity-asc' 
+export type SortOption =
+  | 'name-asc'
+  | 'name-desc'
+  | 'price-asc'
+  | 'price-desc'
+  | 'popularity-asc'
   | 'popularity-desc';
 
 export type Theme = 'light' | 'dark';
@@ -68,8 +68,8 @@ export interface ThemeColors {
   error: string;
   shadow: string;
   danger: string;
-  info: string; 
-  light: string; 
+  info: string;
+  light: string;
   dark: string;
 }
 

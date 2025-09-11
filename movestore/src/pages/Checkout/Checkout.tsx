@@ -2,17 +2,17 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { LuCreditCard, LuMapPin, LuUser, LuMail } from 'react-icons/lu';
-import { useAppContext } from '@/contexts/AppContext';
-import { CheckoutForm as CheckoutFormType } from '@/types';
-import { useForm } from '@/hooks/useForm';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Card } from '@/components/ui/Card';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
-import { formatCurrency } from '@/utils/format';
-import { validateCheckoutForm } from '@/utils/validation';
-import { generateOrderId } from '@/utils/helpers';
-import { flexBetween, mediaQueries } from '@/styles/mixins';
+import { useAppContext } from '../../contexts/AppContext';
+import { CheckoutForm as CheckoutFormType } from '../../types';
+import { useForm } from '../../hooks/useForm';
+import { Button } from '../../components/ui/Button';
+import { Input } from '../../components/ui/Input';
+import { Card } from '../../components/ui/Card';
+import { ErrorMessage } from '../../components/ui/ErrorMessage';
+import { formatCurrency } from '../../utils/format';
+import { validateCheckoutForm } from '../../utils/validation';
+import { generateOrderId } from '../../utils/helpers';
+import { flexBetween, mediaQueries } from '../../styles/mixins';
 
 const CheckoutContainer = styled.div`
   display: grid;
@@ -198,8 +198,12 @@ const LoadingSpinner = styled.div`
   margin: 0 auto ${({ theme }) => theme.spacing.md};
 
   @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
 `;
 
@@ -207,31 +211,26 @@ export const Checkout: React.FC = () => {
   const navigate = useNavigate();
   const { state, clearCart } = useAppContext();
 
-  const {
-    values,
-    errors,
-    isSubmitting,
-    handleChange,
-    handleSubmit,
-  } = useForm<CheckoutFormType>({
-    initialValues: {
-      name: '',
-      email: '',
-      address: '',
-      cep: '',
-    },
-    validate: validateCheckoutForm,
-    onSubmit: async (formData) => {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      const orderId = generateOrderId();
-      
-      clearCart();
-      navigate('/order-confirmation', { 
-        state: { orderId, orderData: formData, total: state.cart.totalPrice }
-      });
-    },
-  });
+  const { values, errors, isSubmitting, handleChange, handleSubmit } =
+    useForm<CheckoutFormType>({
+      initialValues: {
+        name: '',
+        email: '',
+        address: '',
+        cep: '',
+      },
+      validate: validateCheckoutForm,
+      onSubmit: async (formData) => {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
+        const orderId = generateOrderId();
+
+        clearCart();
+        navigate('/order-confirmation', {
+          state: { orderId, orderData: formData, total: state.cart.totalPrice },
+        });
+      },
+    });
 
   // Redirect if cart is empty
   if (state.cart.items.length === 0) {
@@ -239,9 +238,7 @@ export const Checkout: React.FC = () => {
       <EmptyCartMessage>
         <h2>Carrinho Vazio</h2>
         <p>Adicione produtos ao carrinho antes de finalizar a compra.</p>
-        <Button onClick={() => navigate('/')}>
-          Continuar Comprando
-        </Button>
+        <Button onClick={() => navigate('/')}>Continuar Comprando</Button>
       </EmptyCartMessage>
     );
   }
@@ -261,7 +258,7 @@ export const Checkout: React.FC = () => {
                 <LuUser size={20} />
                 Dados Pessoais
               </h3>
-              
+
               <FormGrid>
                 <FormGroup>
                   <Label htmlFor="name">Nome Completo *</Label>
@@ -298,7 +295,7 @@ export const Checkout: React.FC = () => {
                 <LuMapPin size={20} />
                 Endereço de Entrega
               </h3>
-              
+
               <FormGrid>
                 <FormGroup className="full-width">
                   <Label htmlFor="address">Endereço Completo *</Label>
@@ -311,7 +308,9 @@ export const Checkout: React.FC = () => {
                     placeholder="Rua, número, complemento"
                     autoComplete="street-address"
                   />
-                  {errors.address && <ErrorMessage>{errors.address}</ErrorMessage>}
+                  {errors.address && (
+                    <ErrorMessage>{errors.address}</ErrorMessage>
+                  )}
                 </FormGroup>
 
                 <FormGroup>
@@ -338,20 +337,24 @@ export const Checkout: React.FC = () => {
               fullWidth
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Processando...' : `Finalizar Compra - ${formatCurrency(state.cart.totalPrice)}`}
+              {isSubmitting
+                ? 'Processando...'
+                : `Finalizar Compra - ${formatCurrency(state.cart.totalPrice)}`}
             </SubmitButton>
           </form>
         </CheckoutForm>
 
         <OrderSummary>
           <SummaryTitle>Resumo do Pedido</SummaryTitle>
-          
+
           <OrderItems>
-            {state.cart.items.map(item => (
+            {state.cart.items.map((item) => (
               <OrderItem key={item.id}>
                 <ItemInfo>
                   <h4>{item.name}</h4>
-                  <p>Quantidade: {item.quantity} × {formatCurrency(item.price)}</p>
+                  <p>
+                    Quantidade: {item.quantity} × {formatCurrency(item.price)}
+                  </p>
                 </ItemInfo>
                 <ItemPrice>
                   {formatCurrency(item.price * item.quantity)}
