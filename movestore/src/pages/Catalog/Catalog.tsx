@@ -183,12 +183,10 @@ export const Catalog: React.FC = () => {
 
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
-  // Load products on component mount
-  useEffect(() => {
+    useEffect(() => {
     const loadProducts = async (): Promise<void> => {
       try {
         setLoading(true);
-        // In a real app, you would fetch from API
         const productsData = getMockProducts();
         setProducts(productsData);
       } catch (err) {
@@ -202,7 +200,6 @@ export const Catalog: React.FC = () => {
     loadProducts();
   }, []);
 
-  // Filter and sort products
   const filteredAndSortedProducts = useMemo(() => {
     const filtered = filterProducts(
       products,
@@ -249,7 +246,6 @@ export const Catalog: React.FC = () => {
 
   return (
     <CatalogContainer>
-      {/* Search and Filters */}
       <FiltersSection>
         <SearchContainer>
           <SearchIcon size={20} />
@@ -332,7 +328,6 @@ export const Catalog: React.FC = () => {
         </FiltersGrid>
       </FiltersSection>
 
-      {/* Results */}
       <div>
         <ResultsHeader>
           <ResultsCount>
