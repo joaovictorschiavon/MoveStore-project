@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 import { Product, CartItem, CartState } from '../types';
 
-interface AppState {
+export interface AppState {
   cart: CartState;
   selectedProduct: Product | null;
 }
@@ -23,7 +23,7 @@ interface AppContextType {
   setSelectedProduct: (product: Product | null) => void;
 }
 
-const AppContext = createContext<AppContextType | undefined>(undefined);
+export const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const useAppContext = (): AppContextType => {
   const context = useContext(AppContext);
