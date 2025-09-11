@@ -1,4 +1,3 @@
-// src/styles/theme.ts
 import { AppTheme, ThemeColors } from '@/types';
 
 const lightColors: ThemeColors = {
@@ -13,6 +12,10 @@ const lightColors: ThemeColors = {
   warning: '#ffc107',
   error: '#dc3545',
   shadow: 'rgba(0, 0, 0, 0.1)',
+  danger: "",
+  info: "",
+  light: "",
+  dark: "",
 };
 
 const darkColors: ThemeColors = {
@@ -27,6 +30,10 @@ const darkColors: ThemeColors = {
   warning: '#ffc107',
   error: '#dc3545',
   shadow: 'rgba(0, 0, 0, 0.3)',
+  danger: "",
+  info: "",
+  light: "",
+  dark: "",
 };
 
 const baseTheme = {
@@ -34,6 +41,10 @@ const baseTheme = {
     mobile: '480px',
     tablet: '768px',
     desktop: '1024px',
+    sm: '',
+    md: '',
+    lg: '',
+    xl: '',
   },
   spacing: {
     xs: '0.25rem',
