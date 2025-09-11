@@ -1,5 +1,5 @@
 import 'styled-components';
-import { AppTheme } from './types';
+import { AppTheme } from '.';
 
 declare module 'styled-components' {
   export interface DefaultTheme extends AppTheme {}
