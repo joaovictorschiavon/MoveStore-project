@@ -100,4 +100,134 @@ export const getMockProducts = (): Product[] => [
     stock: 30,
     popularity: 55,
   },
+  {
+    id: 9,
+    name: 'Bicicleta Mountain Bike',
+    description:
+      'Mountain bike profissional com suspensão dianteira, 21 marchas e quadro de alumínio resistente.',
+    price: 1299.99,
+    category: 'Equipamentos',
+    rating: 4.7,
+    image:
+      'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&h=400&fit=crop',
+    stock: 6,
+    popularity: 92,
+  },
+  {
+    id: 10,
+    name: 'Luvas de Treino',
+    description:
+      'Luvas acolchoadas para musculação e crossfit, com punho ajustável e ventilação.',
+    price: 34.99,
+    category: 'Acessórios',
+    rating: 4.1,
+    image:
+      'https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=400&h=400&fit=crop',
+    stock: 25,
+    popularity: 71,
+  },
+  {
+    id: 11,
+    name: 'Tênis Cross Training',
+    description:
+      'Tênis versátil para treinos funcionais, com estabilidade lateral e amortecimento responsivo.',
+    price: 249.99,
+    category: 'Calçados',
+    rating: 4.6,
+    image:
+      'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&h=400&fit=crop',
+    stock: 14,
+    popularity: 87,
+  },
+  {
+    id: 12,
+    name: 'Suplemento BCAA',
+    description:
+      'Aminoácidos de cadeia ramificada para recuperação muscular, sabor frutas vermelhas.',
+    price: 52.99,
+    category: 'Suplementos',
+    rating: 4.4,
+    image:
+      'https://images.unsplash.com/photo-1544511916-0148ccdeb877?w=400&h=400&fit=crop',
+    stock: 32,
+    popularity: 79,
+  },
+  {
+    id: 13,
+    name: 'Corda de Pular Profissional',
+    description:
+      'Corda de pulo com cabo de aço revestido, punhos ergonômicos e ajuste de comprimento.',
+    price: 24.99,
+    category: 'Equipamentos',
+    rating: 4.2,
+    image:
+      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop',
+    stock: 40,
+    popularity: 68,
+  },
+  {
+    id: 14,
+    name: 'Shorts de Compressão',
+    description:
+      'Shorts de compressão masculino para corrida e treinos, com tecnologia moisture-wicking.',
+    price: 67.99,
+    category: 'Roupas',
+    rating: 4.5,
+    image:
+      'https://images.unsplash.com/photo-1506629905607-45e5b78b9a05?w=400&h=400&fit=crop',
+    stock: 22,
+    popularity: 74,
+  },
+  {
+    id: 15,
+    name: 'Relógio GPS Esportivo',
+    description:
+      'Relógio multiesportivo com GPS, monitor cardíaco e bateria de longa duração.',
+    price: 899.99,
+    category: 'Eletrônicos',
+    rating: 4.8,
+    image:
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop',
+    stock: 8,
+    popularity: 95,
+  },
+  {
+    id: 16,
+    name: 'Elásticos de Resistência',
+    description:
+      'Kit com 5 elásticos de diferentes resistências para treino funcional em casa.',
+    price: 39.99,
+    category: 'Equipamentos',
+    rating: 4.3,
+    image:
+      'https://images.unsplash.com/photo-1594737625785-d8b5d15b2c83?w=400&h=400&fit=crop',
+    stock: 28,
+    popularity: 72,
+  },
+  {
+    id: 17,
+    name: 'Top Esportivo Feminino',
+    description:
+      'Top esportivo com suporte médio, tecido respirável e design moderno para yoga e fitness.',
+    price: 45.99,
+    category: 'Roupas',
+    rating: 4.4,
+    image:
+      'https://images.unsplash.com/photo-1506629905607-45e5b78b9a05?w=400&h=400&fit=crop',
+    stock: 35,
+    popularity: 81,
+  },
+  {
+    id: 18,
+    name: 'Creatina Monohidratada',
+    description:
+      'Creatina pura para ganho de força e massa muscular, embalagem com 300g.',
+    price: 42.99,
+    category: 'Suplementos',
+    rating: 4.6,
+    image:
+      'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop',
+    stock: 19,
+    popularity: 85,
+  },
 ];
