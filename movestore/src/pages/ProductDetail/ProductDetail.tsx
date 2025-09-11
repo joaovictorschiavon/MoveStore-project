@@ -236,7 +236,6 @@ export const ProductDetail: React.FC = () => {
   const [error, setError] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(1);
 
-  // Load product data
   useEffect(() => {
     const loadProduct = async (): Promise<void> => {
       if (!id) {
@@ -290,7 +289,6 @@ export const ProductDetail: React.FC = () => {
     setQuantity(1);
   };
 
-  // Calculate available stock
   const getAvailableStock = (): number => {
     if (!product) return 0;
     const cartItem = state.cart.items.find(item => item.id === product.id);
@@ -330,7 +328,6 @@ export const ProductDetail: React.FC = () => {
 
       <ProductContent>
         <ProductGrid>
-          {/* Image Section */}
           <ImageSection>
             <MainImage 
               src={product.image} 
@@ -339,7 +336,6 @@ export const ProductDetail: React.FC = () => {
             />
           </ImageSection>
 
-          {/* Product Info */}
           <ProductInfo>
             <ProductHeader>
               <ProductName>{product.name}</ProductName>
@@ -422,7 +418,6 @@ export const ProductDetail: React.FC = () => {
           </ProductInfo>
         </ProductGrid>
 
-        {/* Specifications */}
         <Specifications>
           <h3>Especificações</h3>
           <SpecList>
