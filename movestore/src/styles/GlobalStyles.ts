@@ -19,10 +19,6 @@ export const GlobalStyles = createGlobalStyle`
     color: ${({ theme }) => theme.colors.text};
     background-color: ${({ theme }) => theme.colors.background};
     transition: ${({ theme }) => theme.transitions.default};
-    ${({ theme }) => {
-      console.log('Theme object:', theme);
-      return '';
-    }}
   }
 
   a {

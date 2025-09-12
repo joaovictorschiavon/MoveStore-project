@@ -11,7 +11,7 @@ import { Cart } from './pages/Cart/Cart';
 import { Checkout } from './pages/Checkout/Checkout';
 
 const OrderConfirmation = React.lazy(() =>
-  import('./pages/OrderConfirmation/OrderConfirmation.tsx').then((module) => ({
+  import('./pages/OrderConfirmation/OrderConfirmation').then((module) => ({
     default: module.OrderConfirmation,
   }))
 );
