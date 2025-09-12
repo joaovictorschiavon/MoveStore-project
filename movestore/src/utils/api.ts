@@ -16,6 +16,7 @@ api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('auth_token');
     if (token) {
+      config.headers = config.headers ?? {};
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -108,8 +109,7 @@ export const getMockProducts = (): Product[] => [
     price: 1299.99,
     category: 'Equipamentos',
     rating: 4.7,
-    image:
-      'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&h=400&fit=crop',
+    image: 'https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg',
     stock: 6,
     popularity: 92,
   },
@@ -148,7 +148,7 @@ export const getMockProducts = (): Product[] => [
     category: 'Suplementos',
     rating: 4.4,
     image:
-      'https://images.unsplash.com/photo-1544511916-0148ccdeb877?w=400&h=400&fit=crop',
+      'https://media.istockphoto.com/id/1270924392/pt/foto/sports-nutrition-supplements-and-chemistry-for-bodybuilding-in-gym-whey-protein-casein-bcaa.jpg?s=1024x1024&w=is&k=20&c=5PzBG1Rzm-0Bn-RrefzR54lBTNIpNHXAG2EnDGUqlFM=',
     stock: 32,
     popularity: 79,
   },
@@ -160,8 +160,7 @@ export const getMockProducts = (): Product[] => [
     price: 24.99,
     category: 'Equipamentos',
     rating: 4.2,
-    image:
-      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop',
+    image: 'https://images.pexels.com/photos/45056/pexels-photo-45056.jpeg',
     stock: 40,
     popularity: 68,
   },
@@ -174,7 +173,7 @@ export const getMockProducts = (): Product[] => [
     category: 'Roupas',
     rating: 4.5,
     image:
-      'https://images.unsplash.com/photo-1506629905607-45e5b78b9a05?w=400&h=400&fit=crop',
+      'https://images.pexels.com/photos/19431212/pexels-photo-19431212.jpeg',
     stock: 22,
     popularity: 74,
   },
@@ -199,8 +198,7 @@ export const getMockProducts = (): Product[] => [
     price: 39.99,
     category: 'Equipamentos',
     rating: 4.3,
-    image:
-      'https://images.unsplash.com/photo-1594737625785-d8b5d15b2c83?w=400&h=400&fit=crop',
+    image: 'https://images.pexels.com/photos/4920436/pexels-photo-4920436.jpeg',
     stock: 28,
     popularity: 72,
   },
@@ -212,8 +210,7 @@ export const getMockProducts = (): Product[] => [
     price: 45.99,
     category: 'Roupas',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1506629905607-45e5b78b9a05?w=400&h=400&fit=crop',
+    image: 'https://images.pexels.com/photos/834893/pexels-photo-834893.jpeg',
     stock: 35,
     popularity: 81,
   },
